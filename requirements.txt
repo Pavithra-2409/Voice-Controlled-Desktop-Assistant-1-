@@ -1,0 +1,7 @@
+openai-whisper
+ollama
+PySide6
+python-dotenv
+psutil
+chromadb
+sentence-transformers

@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local secrets (keep the example template tracked)
+.env.*
+!.env.example
+
+# Downloaded models and model caches
+models/
+model_cache/
+.cache/huggingface/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+*.onnx
+*.bin
