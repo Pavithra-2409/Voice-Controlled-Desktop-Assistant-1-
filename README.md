@@ -26,4 +26,4 @@ A desktop assistant that accepts spoken natural-language requests and is planned
 - ChromaDB and Sentence Transformers for retrieval
 - python-dotenv for local configuration and psutil for system information
 
-This repository currently contains the initial project structure; application functionality is not implemented yet.
+This repository is in early development. Audio preprocessing is implemented; the remaining application functionality is still planned.

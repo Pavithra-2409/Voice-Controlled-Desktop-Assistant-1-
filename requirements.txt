@@ -5,3 +5,5 @@ python-dotenv
 psutil
 chromadb
 sentence-transformers
+numpy
+sounddevice
