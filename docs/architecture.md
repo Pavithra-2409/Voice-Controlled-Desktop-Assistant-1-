@@ -4,16 +4,13 @@ The application is organized as a Python package under `voice_assistant/`. Its c
 
 ## Components
 
-- `speech/` contains the planned Whisper-based speech recognition interface.
-- `preprocessing/` captures microphone input with `sounddevice`, buffers chunks on a worker thread, and applies WebRTC noise suppression, echo cancellation, and automatic gain control before speech recognition.
+- `speech/` contains the sounddevice recorder, bounded audio-frame queue, NumPy spectral noise suppression and gain control, and `FasterWhisperEngine` with integrated Silero VAD.
 - `llm/` contains the Ollama client, prompt definitions, and tool-routing layer.
 - `rag/` contains retrieval and knowledge-base components, planned around ChromaDB and Sentence Transformers.
 - `actions/` groups supported file, process, and network operations.
-- `ui/` contains the planned PySide6 side panel.
+- `ui/` contains the PySide6 speech test page for recording and reviewing transcriptions.
 - `utils/` contains shared configuration and utilities.
-- `main.py` will coordinate application startup and connect the components.
+- `main.py` launches the speech test page; full assistant startup and component wiring remain planned.
 - `tests/` holds focused tests for speech, language-model, and action components.
 
-Most application components are still planned; audio preprocessing is implemented as described above.
-
-The preprocessing layer accepts PCM or normalized floating-point NumPy arrays. `MicrophoneCapture` selects the default microphone unless a device is specified, then forwards processed chunks to the caller's callback. Its WebRTC AEC path also needs the corresponding speaker-playback reference frames. A compatible native `webrtc_audio_processing` binding must be installed separately because the available upstream binding is not distributed as a Windows-compatible dependency.
+The speech page does not enable echo cancellation because it has no speaker playback reference signal. The speech test pipeline is implemented independently of the planned assistant command workflow.
