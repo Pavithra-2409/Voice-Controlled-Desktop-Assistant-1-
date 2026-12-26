@@ -1,4 +1,7 @@
-openai-whisper
+faster-whisper
+av<19
+sounddevice
+numpy
 ollama
 PySide6
 python-dotenv

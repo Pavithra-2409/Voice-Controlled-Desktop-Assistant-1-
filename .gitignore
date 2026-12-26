@@ -28,3 +28,6 @@ Thumbs.db
 
 # Test cache
 .pytest_cache/
+
+# Local microphone test recording
+test_audio.wav
